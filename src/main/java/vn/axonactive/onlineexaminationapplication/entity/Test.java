@@ -1,0 +1,44 @@
+package vn.axonactive.onlineexaminationapplication.entity;
+
+import java.io.Serializable;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Entity
+@Table(name = "test")
+public class Test implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @Column
+    @NotBlank(message = "ID không được để trống")
+    private String id;
+
+    @Column
+    @NotBlank(message = "Title không được để trống")
+    @Size(max = 100, message = "Title không được vượt quá 100 ký tự")
+    private String title;
+
+    @Column
+    @Size(max = 255, message = "Description không được vượt quá 255 ký tự")
+    private String description;
+
+    @Column
+    @Size(min = 6, max = 20, message = "Passcode phải từ 6 đến 20 ký tự")
+    private String passcode;
+
+    @ManyToOne
+    @JoinColumn(name = "create_by", referencedColumnName = "id", nullable = false)
+    private User createdBy;
+}
