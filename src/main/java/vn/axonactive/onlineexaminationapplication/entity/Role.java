@@ -1,4 +1,7 @@
 package vn.axonactive.onlineexaminationapplication.entity;
 
-public class Admin {
+public enum Role {
+    TEACHER,
+    STUDENT,
+    ADMIN
 }
