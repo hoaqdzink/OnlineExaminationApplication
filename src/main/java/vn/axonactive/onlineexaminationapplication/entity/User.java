@@ -13,11 +13,10 @@ import java.io.Serializable;
 @Builder
 @Entity
 @Table(name = "user")
-public class User implements Serializable {
+public class User extends Auditable implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @Column
     @NotBlank(message = "ID không được để trống")
     private String id;
 
