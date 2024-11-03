@@ -11,7 +11,6 @@ import vn.axonactive.onlineexaminationapplication.utils.MessageUtils;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.NoSuchElementException;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
