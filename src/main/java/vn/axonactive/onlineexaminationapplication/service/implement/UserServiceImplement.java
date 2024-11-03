@@ -2,6 +2,6 @@ package vn.axonactive.onlineexaminationapplication.service.implement;
 
 import vn.axonactive.onlineexaminationapplication.service.UserService;
 
-@See
+@Ser
 public class UserServiceImplement implements UserService {
 }
