@@ -39,7 +39,7 @@ public class User extends Auditable implements Serializable {
 
     @Column(name = "gender")
     @NotBlank(message = "Giới tính không được để trống")
-    private String gender;
+    private Boolean gender;
 
     @Column(name = "address")
     @Size(max = 255, message = "Địa chỉ không được vượt quá 255 ký tự")

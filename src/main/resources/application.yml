@@ -13,3 +13,6 @@ spring:
     username: 3pPp29WZ1477fWf.root
     password: RFQAE1DA8jp1KvPB
     driver-class-name: com.mysql.cj.jdbc.Driver
+springdoc:
+  api-docs:
+    path: /api-docs
