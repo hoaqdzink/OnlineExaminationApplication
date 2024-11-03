@@ -12,5 +12,12 @@ import java.io.Serializable;
 @Builder
 @JsonIgnoreProperties
 public class UserResponse implements Serializable {
-    private String Id;
+    private String id;
+    private String fullname;
+    private String username;
+    private Boolean gender;
+    private String address;
+    private String phone;
+    private String email;
+    private String role;
 }
