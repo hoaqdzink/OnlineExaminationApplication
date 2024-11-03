@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.io.Serializable;
+import java.util.Set;
 
 @Setter
 @Getter
@@ -57,4 +58,12 @@ public class User extends Auditable implements Serializable {
     @Column(name = "role")
     @NotNull(message = "Vai trò không được để trống")
     private Role role;
+
+    @ManyToMany
+    @JoinTable(
+        name = "user_test",
+        joinColumns = @JoinColumn(name = "user_id"),
+        inverseJoinColumns = @JoinColumn(name = "test_id")
+    )
+    private Set<Test> tests;
 }

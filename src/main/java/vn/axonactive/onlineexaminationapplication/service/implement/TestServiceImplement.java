@@ -2,28 +2,43 @@ package vn.axonactive.onlineexaminationapplication.service.implement;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+import jakarta.persistence.EntityNotFoundException;
 import vn.axonactive.onlineexaminationapplication.entity.Test;
+import vn.axonactive.onlineexaminationapplication.repository.TestRepository;
 import vn.axonactive.onlineexaminationapplication.service.TestService;
 
+@Service
 public class TestServiceImplement implements TestService {
+
+    private final TestRepository testRepository;
+
+    public TestServiceImplement(TestRepository testRepository) {
+        this.testRepository = testRepository;
+    }
 
     @Override
     public Test saveOrUpdateTest(Test test) {
-        throw new UnsupportedOperationException("Unimplemented method 'saveOrUpdateTest'");
+        return testRepository.save(test);
     }
 
     @Override
     public Test getTestById(String id) {
-        throw new UnsupportedOperationException("Unimplemented method 'getTestById'");
+        return testRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Test không tồn tại với ID: " + id));
     }
 
     @Override
     public List<Test> getAllTests() {
-        throw new UnsupportedOperationException("Unimplemented method 'getAllTests'");
+        return testRepository.findAll();
     }
 
     @Override
     public void deleteTestById(String id) {
-        throw new UnsupportedOperationException("Unimplemented method 'deleteTestById'");
+        if (!testRepository.existsById(id)) {
+            throw new EntityNotFoundException("Test không tồn tại với ID: " + id);
+        }
+        testRepository.deleteById(id);
     }
 }

@@ -1,6 +1,8 @@
 package vn.axonactive.onlineexaminationapplication.entity;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.Set;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
@@ -38,7 +40,19 @@ public class Test implements Serializable {
     @Size(min = 6, max = 20, message = "Passcode phải từ 6 đến 20 ký tự")
     private String passcode;
 
+     @Column(name = "start_time")
+    @NotNull(message = "Thời gian bắt đầu không được để trống")
+    private LocalDateTime startTime;
+
+    @Column(name = "duration")
+    @NotNull(message = "Thời lượng không được để trống")
+    @Min(value = 1, message = "Thời lượng phải ít nhất là 1 phút")
+    private Integer duration; // Duration in minutes
+
     @ManyToOne
     @JoinColumn(name = "create_by", referencedColumnName = "id", nullable = false)
     private User createdBy;
+
+    @ManyToMany(mappedBy = "tests")
+    private Set<User> users;
 }
