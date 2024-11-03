@@ -1,5 +1,6 @@
 package vn.axonactive.onlineexaminationapplication.service.implement;
 
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import vn.axonactive.onlineexaminationapplication.dto.request.UserRequest;
@@ -26,6 +27,7 @@ public class UserServiceImplement implements UserService {
     }
 
     @Override
+    @Transactional
     public UserResponse createUser(UserRequest userRequest) {
         User user = convertToUser(userRequest);
 

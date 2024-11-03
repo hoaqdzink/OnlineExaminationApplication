@@ -88,6 +88,7 @@ public class APIResponse<T> {
                 .success(false)
                 .timestamp(Instant.now().toString())
                 .message(message)
+                .data(dataError)
                 .build();
     }
 }
