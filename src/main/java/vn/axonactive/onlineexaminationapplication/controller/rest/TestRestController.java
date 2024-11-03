@@ -1,11 +1,13 @@
 package vn.axonactive.onlineexaminationapplication.controller.rest;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
 import vn.axonactive.onlineexaminationapplication.constant.*;
+import vn.axonactive.onlineexaminationapplication.dto.request.TestRequest;
 import vn.axonactive.onlineexaminationapplication.dto.response.APIResponse;
-import vn.axonactive.onlineexaminationapplication.entity.Test;
+import vn.axonactive.onlineexaminationapplication.dto.response.TestResponse;
 import vn.axonactive.onlineexaminationapplication.service.TestService;
 
 import java.util.List;
@@ -20,20 +22,20 @@ public class TestRestController {
         this.testService = testService;
     }
 
-    @PostMapping
-    public APIResponse<Test> createTest(@Valid @RequestBody Test test) {
+    @PostMapping("/test")
+    public APIResponse<TestResponse> createTest(@Valid @RequestBody TestRequest test) {
         try {
-            Test newTest = testService.saveOrUpdateTest(test);
-            return APIResponse.success(201, "Create test successfully", newTest);
+            TestResponse newTest = testService.createTest(test);
+            return APIResponse.success(HttpStatus.CREATED.value(), "Create test successfully", newTest);
         } catch (Exception e) {
             return APIResponse.fail(400, "Create test failed", e.getMessage());
         }
     }
 
     @GetMapping("/{id}")
-    public APIResponse<Test> getTestById(@PathVariable String id) {
+    public APIResponse<TestResponse> getTestById(@PathVariable String id) {
         try {
-            Test test = testService.getTestById(id);
+            TestResponse test = testService.getTestById(id);
             return APIResponse.success(200, "Get test succesfully", test);
         } catch (Exception e) {
             return APIResponse.fail(404, "Test not found", e.getMessage());
@@ -41,9 +43,9 @@ public class TestRestController {
     }
 
     @GetMapping
-    public APIResponse<List<Test>> getAllTests() {
+    public APIResponse<List<TestResponse>> getAllTests() {
         try {
-            List<Test> tests = testService.getAllTests();
+            List<TestResponse> tests = testService.getAllTests();
             return APIResponse.success(200, "Get all tests successfully", tests);
         } catch (Exception e) {
             return APIResponse.fail(404, "Tests not found", e.getMessage());
@@ -51,14 +53,9 @@ public class TestRestController {
     }
 
     @PutMapping("/{id}")
-    public APIResponse<Test> updateTest(@PathVariable String id, @Valid @RequestBody Test testDetails) {
+    public APIResponse<TestResponse> updateTest(@PathVariable String id, @Valid @RequestBody TestRequest testDetails) {
         try {
-            Test test = testService.getTestById(id);
-            test.setTitle(testDetails.getTitle());
-            test.setDescription(testDetails.getDescription());
-            test.setPasscode(testDetails.getPasscode());
-            test.setCreatedBy(testDetails.getCreatedBy());
-            Test updatedTest = testService.saveOrUpdateTest(test);
+            TestResponse updatedTest = testService.updateTest(id, testDetails);
             return APIResponse.success(200, "Update test successfully", updatedTest);
         } catch (Exception e) {
             return APIResponse.fail(400, "Update test failed", e.getMessage());
