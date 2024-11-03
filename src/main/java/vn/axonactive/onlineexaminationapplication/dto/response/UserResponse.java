@@ -2,6 +2,7 @@ package vn.axonactive.onlineexaminationapplication.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
+import vn.axonactive.onlineexaminationapplication.entity.Role;
 
 import java.io.Serializable;
 
@@ -19,5 +20,5 @@ public class UserResponse implements Serializable {
     private String address;
     private String phone;
     private String email;
-    private String role;
+    private Role role;
 }

@@ -18,8 +18,8 @@ import lombok.Setter;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "test")
-public class Test implements Serializable {
+@Table(name = "Test")
+public class Test extends Auditable implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
@@ -40,7 +40,7 @@ public class Test implements Serializable {
     @Size(min = 6, max = 20, message = "Passcode phải từ 6 đến 20 ký tự")
     private String passcode;
 
-     @Column(name = "start_time")
+    @Column(name = "start_time")
     @NotNull(message = "Thời gian bắt đầu không được để trống")
     private LocalDateTime startTime;
 
@@ -49,10 +49,10 @@ public class Test implements Serializable {
     @Min(value = 1, message = "Thời lượng phải ít nhất là 1 phút")
     private Integer duration; // Duration in minutes
 
-    @ManyToOne
-    @JoinColumn(name = "create_by", referencedColumnName = "id", nullable = false)
-    private User createdBy;
-
     @ManyToMany(mappedBy = "tests")
     private Set<User> users;
+
+    @ManyToOne
+    @JoinColumn(name = "creator_id", referencedColumnName = "id", nullable = false)
+    private User creator;
 }
