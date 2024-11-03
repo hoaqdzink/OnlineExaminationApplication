@@ -13,11 +13,11 @@ import lombok.*;
 @Builder
 @JsonIgnoreProperties
 public class TestResponse implements Serializable {
-    private String id;
+    private Long id;
     private String title;
     private String description;
     private String passcode;
-    private UserResponse createdBy;
+    private UserResponse creator;
     private String startTime;
     private Integer duration;
 }

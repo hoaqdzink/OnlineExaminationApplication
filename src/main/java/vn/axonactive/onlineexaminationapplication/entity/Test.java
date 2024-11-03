@@ -24,8 +24,8 @@ public class Test extends Auditable implements Serializable {
 
     @Id
     @Column
-    @NotBlank(message = "ID không được để trống")
-    private String id;
+    @GeneratedValue(strategy=GenerationType.AUTO)
+    private Long Id;
 
     @Column
     @NotBlank(message = "Title không được để trống")
@@ -47,7 +47,8 @@ public class Test extends Auditable implements Serializable {
     @Column(name = "duration")
     @NotNull(message = "Thời lượng không được để trống")
     @Min(value = 1, message = "Thời lượng phải ít nhất là 1 phút")
-    private Integer duration; // Duration in minutes
+    private Integer duration;
+    
 
     @ManyToMany(mappedBy = "tests")
     private Set<User> users;
