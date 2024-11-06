@@ -33,7 +33,7 @@ public class TestServiceImplement implements TestService {
     }
 
     @Override
-    public TestResponse updateTest(String id, TestRequest test) {
+    public TestResponse updateTest(Long id, TestRequest test) {
         Test updatedTest = testRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Test không tồn tại với ID: " + id));
         updatedTest.setTitle(test.getTitle());
@@ -46,7 +46,7 @@ public class TestServiceImplement implements TestService {
     }
 
     @Override
-    public TestResponse getTestById(String id) {
+    public TestResponse getTestById(Long id) {
         Test test =  testRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Test không tồn tại với ID: " + id));
         return convertToTestResponse(test);
@@ -61,7 +61,7 @@ public class TestServiceImplement implements TestService {
     }
 
     @Override
-    public void deleteTestById(String id) {
+    public void deleteTestById(Long id) {
         if (!testRepository.existsById(id)) {
             throw new EntityNotFoundException("Test không tồn tại với ID: " + id);
         }

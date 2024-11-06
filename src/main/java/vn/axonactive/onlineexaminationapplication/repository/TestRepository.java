@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 import vn.axonactive.onlineexaminationapplication.entity.Test;
 
 @Repository
-public interface TestRepository extends JpaRepository<Test, String> {
+public interface TestRepository extends JpaRepository<Test, Long> {
 }

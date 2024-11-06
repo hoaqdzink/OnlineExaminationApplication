@@ -58,4 +58,7 @@ public class User extends Auditable implements Serializable {
     @Column(name = "role")
     @NotNull(message = "Vai trò không được để trống")
     private Role role;
+
+    @OneToMany(mappedBy = "user")
+    private Set<UserTest> userTests;
 }

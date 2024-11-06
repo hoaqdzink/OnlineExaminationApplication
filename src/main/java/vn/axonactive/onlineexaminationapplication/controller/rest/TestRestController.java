@@ -22,7 +22,7 @@ public class TestRestController {
         this.testService = testService;
     }
 
-    @PostMapping("/test")
+    @PostMapping()
     public APIResponse<TestResponse> createTest(@Valid @RequestBody TestRequest test) {
         try {
             TestResponse newTest = testService.createTest(test);
@@ -33,7 +33,7 @@ public class TestRestController {
     }
 
     @GetMapping("/{id}")
-    public APIResponse<TestResponse> getTestById(@PathVariable String id) {
+    public APIResponse<TestResponse> getTestById(@PathVariable Long id) {
         try {
             TestResponse test = testService.getTestById(id);
             return APIResponse.success(200, "Get test succesfully", test);
@@ -53,7 +53,7 @@ public class TestRestController {
     }
 
     @PutMapping("/{id}")
-    public APIResponse<TestResponse> updateTest(@PathVariable String id, @Valid @RequestBody TestRequest testDetails) {
+    public APIResponse<TestResponse> updateTest(@PathVariable Long id, @Valid @RequestBody TestRequest testDetails) {
         try {
             TestResponse updatedTest = testService.updateTest(id, testDetails);
             return APIResponse.success(200, "Update test successfully", updatedTest);
@@ -63,7 +63,7 @@ public class TestRestController {
     }
 
     @DeleteMapping("/{id}")
-    public APIResponse<Void> deleteTest(@PathVariable String id) {
+    public APIResponse<Void> deleteTest(@PathVariable Long id) {
         try {
             testService.deleteTestById(id);
             return APIResponse.success(200, "Delete test successfully", null);

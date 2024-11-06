@@ -6,8 +6,8 @@ import vn.axonactive.onlineexaminationapplication.dto.request.TestRequest;
 import vn.axonactive.onlineexaminationapplication.dto.response.TestResponse;
 public interface TestService {
     TestResponse createTest(TestRequest test);
-    TestResponse updateTest(String id, TestRequest test);
-    TestResponse getTestById(String id);
+    TestResponse updateTest(Long id, TestRequest test);
+    TestResponse getTestById(Long id);
     List<TestResponse> getAllTests();
-    void deleteTestById(String id);
+    void deleteTestById(Long id);
 }
