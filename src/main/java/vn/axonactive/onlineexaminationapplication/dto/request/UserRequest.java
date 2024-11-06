@@ -24,7 +24,7 @@ public class UserRequest {
     @Size(max = 100, message = "Họ và tên không được vượt quá 100 ký tự")
     private String fullname;
 
-    @NotBlank(message = "Giới tính không được để trống")
+    @NotNull(message = "Giới tính không được để trống")
     private Boolean gender;
 
     @Size(max = 255, message = "Địa chỉ không được vượt quá 255 ký tự")

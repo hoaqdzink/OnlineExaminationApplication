@@ -1,8 +1,10 @@
 package vn.axonactive.onlineexaminationapplication.controller.rest;
 
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.*;
 import vn.axonactive.onlineexaminationapplication.constant.Common;
 import vn.axonactive.onlineexaminationapplication.dto.request.UserRequest;
@@ -46,12 +48,17 @@ public class UserRestController {
     }
 
     @PostMapping("/user")
-    public APIResponse<UserResponse> createUser(@RequestBody UserRequest userRequest) {
+    public APIResponse<UserResponse> createUser(@Valid @RequestBody UserRequest userRequest) {
         APIResponse<UserResponse> response;
         try {
-            UserResponse user = userService.createUser(userRequest);
-            response = APIResponse.success(HttpStatus.CREATED.value(), "User được tạo thành công", user);
+            UserResponse newUser = userService.createUser(userRequest);
+            response = APIResponse.success(HttpStatus.CREATED.value(), "User được tạo thành công", newUser);
+        } catch (TransactionSystemException ex) {
+            Throwable rootCause = ex.getRootCause(); // Lấy nguyên nhân gốc của ngoại lệ
+            log.error("Lỗi Thêm User: {}", rootCause != null ? rootCause.getMessage() : ex.getMessage(), ex);
+            response = APIResponse.fail(HttpStatus.BAD_REQUEST.value(), "Could not commit JPA transaction: " + rootCause.getMessage());
         } catch (Exception e) {
+            log.error("Lỗi Thêm User: {}", e.getMessage(), e);
             response = APIResponse.fail(HttpStatus.BAD_REQUEST.value(), e.getMessage());
         }
         return response;
@@ -69,7 +76,7 @@ public class UserRestController {
         return response;
     }
 
-    @DeleteMapping("/users/{id}")
+    @DeleteMapping("/user/{id}")
     public APIResponse<Void> deleteUserById(@PathVariable String id) {
         APIResponse<Void> response;
         try {

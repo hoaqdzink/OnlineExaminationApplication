@@ -37,7 +37,7 @@ public class User extends Auditable implements Serializable {
     private String fullname;
 
     @Column(name = "gender")
-    @NotBlank(message = "Giới tính không được để trống")
+    @NotNull(message = "Giới tính không được để trống")
     private Boolean gender;
 
     @Column(name = "address")
