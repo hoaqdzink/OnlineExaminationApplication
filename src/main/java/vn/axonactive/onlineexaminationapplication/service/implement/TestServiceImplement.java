@@ -1,6 +1,8 @@
 package vn.axonactive.onlineexaminationapplication.service.implement;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
 
 import vn.axonactive.onlineexaminationapplication.entity.User;
 import org.springframework.stereotype.Service;
@@ -36,18 +38,20 @@ public class TestServiceImplement implements TestService {
     public TestResponse updateTest(Long id, TestRequest test) {
         Test updatedTest = testRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Test không tồn tại với ID: " + id));
-        updatedTest.setTitle(test.getTitle());
-        updatedTest.setDescription(test.getDescription());
-        updatedTest.setPasscode(test.getPasscode());
-        updatedTest.setStartTime(test.getStartTime());
-        updatedTest.setDuration(test.getDuration());
+
+        updateFieldIfNotNull(test.getTitle(), updatedTest::setTitle);
+        updateFieldIfNotNull(test.getDescription(), updatedTest::setDescription);
+        updateFieldIfNotNull(test.getPasscode(), updatedTest::setPasscode);
+        updateFieldIfNotNull(test.getStartTime(), updatedTest::setStartTime);
+        updateFieldIfNotNull(test.getDuration(), updatedTest::setDuration);
+        
         updatedTest = testRepository.save(updatedTest);
         return convertToTestResponse(updatedTest);
     }
 
     @Override
     public TestResponse getTestById(Long id) {
-        Test test =  testRepository.findById(id)
+        Test test = testRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Test không tồn tại với ID: " + id));
         return convertToTestResponse(test);
     }
@@ -97,5 +101,9 @@ public class TestServiceImplement implements TestService {
                 .startTime(formattedStartTime)
                 .duration(test.getDuration())
                 .build();
+    }
+
+    private <T> void updateFieldIfNotNull(T value, Consumer<T> setter) {
+        Optional.ofNullable(value).ifPresent(setter);
     }
 }
