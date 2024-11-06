@@ -2,7 +2,6 @@ package vn.axonactive.onlineexaminationapplication.exception;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindException;
@@ -10,7 +9,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import vn.axonactive.onlineexaminationapplication.dto.response.APIResponse;
-import vn.axonactive.onlineexaminationapplication.utils.MessageUtils;
 
 import java.util.HashMap;
 import java.util.Map;
