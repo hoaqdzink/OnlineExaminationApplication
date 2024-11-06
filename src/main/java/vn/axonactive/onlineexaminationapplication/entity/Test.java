@@ -49,9 +49,8 @@ public class Test extends Auditable implements Serializable {
     @Min(value = 1, message = "Thời lượng phải ít nhất là 1 phút")
     private Integer duration;
     
-
-    @ManyToMany(mappedBy = "tests")
-    private Set<User> users;
+    @OneToMany(mappedBy = "test")
+    private Set<UserTest> userTests;
 
     @ManyToOne
     @JoinColumn(name = "creator_id", referencedColumnName = "id", nullable = false)

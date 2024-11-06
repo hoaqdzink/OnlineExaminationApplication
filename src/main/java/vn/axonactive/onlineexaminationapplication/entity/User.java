@@ -59,11 +59,6 @@ public class User extends Auditable implements Serializable {
     @NotNull(message = "Vai trò không được để trống")
     private Role role;
 
-    @ManyToMany
-    @JoinTable(
-        name = "user_test",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "test_id")
-    )
-    private Set<Test> tests;
+    @OneToMany(mappedBy = "user")
+    private Set<UserTest> userTests;
 }
