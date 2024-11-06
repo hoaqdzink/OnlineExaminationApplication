@@ -43,4 +43,7 @@ public class Question extends Auditable implements Serializable{
     @Column(name = "correct_answer", nullable = false)
     @NotBlank(message = "Correct answer không được để trống")
     private String correctAnswer;
+
+    @Column(name = "score")
+    private Double score;
 }

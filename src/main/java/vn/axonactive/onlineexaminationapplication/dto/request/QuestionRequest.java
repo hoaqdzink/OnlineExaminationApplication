@@ -34,4 +34,6 @@ public class QuestionRequest {
 
     @NotBlank(message = "Correct answer không được để trống")
     private String correctAnswer;
+
+    private Double score;
 }

@@ -39,6 +39,7 @@ public class QuestionServiceImplement implements QuestionService {
         updateFieldIfNotNull(question.getChoiceC(), existingQuestion::setChoiceC);
         updateFieldIfNotNull(question.getChoiceD(), existingQuestion::setChoiceD);
         updateFieldIfNotNull(question.getCorrectAnswer(), existingQuestion::setCorrectAnswer);
+        updateFieldIfNotNull(question.getScore(), existingQuestion::setScore);
 
         Question updatedQuestion = questionRepository.save(existingQuestion);
 
@@ -75,6 +76,7 @@ public class QuestionServiceImplement implements QuestionService {
                 .choiceC(request.getChoiceC())
                 .choiceD(request.getChoiceD())
                 .correctAnswer(request.getCorrectAnswer())
+                .score(request.getScore())
                 .build();
     }
 
@@ -88,6 +90,7 @@ public class QuestionServiceImplement implements QuestionService {
                 .choiceC(question.getChoiceC())
                 .choiceD(question.getChoiceD())
                 .correctAnswer(question.getCorrectAnswer())
+                .score(question.getScore())
                 .build();
     }
 

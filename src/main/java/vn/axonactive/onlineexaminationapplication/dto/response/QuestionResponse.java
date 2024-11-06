@@ -21,4 +21,5 @@ public class QuestionResponse implements Serializable {
     private String choiceC;
     private String choiceD;
     private String correctAnswer;
+    private Double score;
 }
