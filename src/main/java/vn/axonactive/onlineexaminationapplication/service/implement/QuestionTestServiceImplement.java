@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import vn.axonactive.onlineexaminationapplication.dto.response.QuestionTestResponse;
@@ -24,6 +25,7 @@ public class QuestionTestServiceImplement implements QuestionTestService {
     private TestRepository testRepository;
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
     public QuestionTestResponse createQuestionTest(Long questionId, Long testId) {
         Question question = questionRepository.findById(questionId)
                 .orElseThrow(() -> new RuntimeException("Question not found with id: " + questionId));
@@ -42,6 +44,7 @@ public class QuestionTestServiceImplement implements QuestionTestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER') or hasRole('STUDENT')")
     public QuestionTestResponse getQuestionTestById(Long questionId, Long testId) {
         QuestionTest questionTest = questionTestRepository.getQuestionTestByQuestionIdAndTestId(questionId, testId);
 
@@ -54,6 +57,7 @@ public class QuestionTestServiceImplement implements QuestionTestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
     public void deleteQuestionTestById(Long questionId, Long testId) {
         QuestionTest questionTest = questionTestRepository.getQuestionTestByQuestionIdAndTestId(questionId, testId);
 
@@ -64,6 +68,7 @@ public class QuestionTestServiceImplement implements QuestionTestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER') or hasRole('STUDENT')")
     public List<QuestionTestResponse> getQuestionTestByQuestionId(Long questionId) {
         List<QuestionTest> questionTests = questionTestRepository.getQuestionTestByQuestionId(questionId);
 
@@ -75,6 +80,7 @@ public class QuestionTestServiceImplement implements QuestionTestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER') or hasRole('STUDENT')")
     public List<QuestionTestResponse> getQuestionTestByTestId(Long testId) {
         List<QuestionTest> questionTests = questionTestRepository.getQuestionTestByTestId(testId);
 

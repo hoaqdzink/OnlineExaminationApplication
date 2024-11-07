@@ -4,6 +4,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.core.Authentication;
 import vn.axonactive.onlineexaminationapplication.entity.User;
 import org.springframework.stereotype.Service;
 
@@ -27,14 +31,17 @@ public class TestServiceImplement implements TestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('TEACHER')")
     public TestResponse createTest(TestRequest test) {
-        User creator = User.builder().id("AD732793").build();
+        String userId = getCurrentUserId();
+        User creator = User.builder().id(userId).build();
         Test newTest = convertToTest(test, creator);
         newTest = testRepository.save(newTest);
         return convertToTestResponse(newTest);
     }
 
     @Override
+    @PreAuthorize("hasRole('TEACHER')")
     public TestResponse updateTest(Long id, TestRequest test) {
         Test updatedTest = testRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Test không tồn tại với ID: " + id));
@@ -50,6 +57,7 @@ public class TestServiceImplement implements TestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
     public TestResponse getTestById(Long id) {
         Test test = testRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Test không tồn tại với ID: " + id));
@@ -57,6 +65,7 @@ public class TestServiceImplement implements TestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
     public List<TestResponse> getAllTests() {
         List<Test> tests = testRepository.findAll();
         return tests.stream()
@@ -65,6 +74,7 @@ public class TestServiceImplement implements TestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
     public void deleteTestById(Long id) {
         if (!testRepository.existsById(id)) {
             throw new EntityNotFoundException("Test không tồn tại với ID: " + id);
@@ -105,5 +115,13 @@ public class TestServiceImplement implements TestService {
 
     private <T> void updateFieldIfNotNull(T value, Consumer<T> setter) {
         Optional.ofNullable(value).ifPresent(setter);
+    }
+
+    private String getCurrentUserId() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication.getPrincipal() instanceof Jwt jwt) {
+            return jwt.getClaim("Userid");
+        }
+        throw new RuntimeException("Không thể lấy thông tin người dùng hiện tại");
     }
 }

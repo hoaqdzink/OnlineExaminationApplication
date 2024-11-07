@@ -47,6 +47,18 @@ public class UserRestController {
         return response;
     }
 
+    @GetMapping("user/my-account")
+    public APIResponse<UserResponse> getMyAccount() {
+        APIResponse<UserResponse> response;
+        try {
+            UserResponse userResponse = userService.getMyUser();
+            response = APIResponse.success(HttpStatus.OK.value(), "Thông tin tài khoảng", userResponse);
+        }catch (Exception e) {
+            response = APIResponse.fail(HttpStatus.INTERNAL_SERVER_ERROR.value(), e.getMessage());
+        }
+        return response;
+    }
+
     @PostMapping("/user")
     public APIResponse<UserResponse> createUser(@Valid @RequestBody UserRequest userRequest) {
         APIResponse<UserResponse> response;

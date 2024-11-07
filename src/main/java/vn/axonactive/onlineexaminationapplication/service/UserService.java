@@ -20,4 +20,6 @@ public interface UserService {
 
     // Lấy danh sách tất cả người dùng
     List<UserResponse> getAllUsers();
+
+    UserResponse getMyUser();
 }
