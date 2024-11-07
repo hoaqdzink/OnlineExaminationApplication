@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -21,6 +22,7 @@ public class QuestionServiceImplement implements QuestionService {
     private QuestionRepository questionRepository;
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
     public QuestionResponse createQuestion(QuestionRequest question) {
         Question entity = convertToEntity(question);
         Question savedEntity = questionRepository.save(entity);
@@ -28,6 +30,7 @@ public class QuestionServiceImplement implements QuestionService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
     public QuestionResponse updateQuestion(Long id, QuestionRequest question) {
         Question existingQuestion = questionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Question not found with ID: " + id));
@@ -47,6 +50,7 @@ public class QuestionServiceImplement implements QuestionService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
     public QuestionResponse getQuestionById(Long id) {
         Question question = questionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Question not found with ID: " + id));
@@ -54,12 +58,14 @@ public class QuestionServiceImplement implements QuestionService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
     public List<QuestionResponse> getAllQuestions() {
         List<Question> questions = questionRepository.findAll();
         return questions.stream().map(this::convertToResponse).toList();
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
     public void deleteQuestionById(Long id) {
         if (!questionRepository.existsById(id)) {
             throw new EntityNotFoundException("Test không tồn tại với ID: " + id);

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import vn.axonactive.onlineexaminationapplication.dto.response.UserTestResponse;
@@ -28,6 +29,7 @@ public class UserTestImplement implements UserTestService {
     private TestRepository testRepository;
 
     @Override
+    @PreAuthorize("hasRole('STUDENT')")
     public List<UserTestResponse> getTestsForUser(String userId) {
         List<UserTest> tests = userTestRepository.findByUserId(userId);
         return tests.stream()
@@ -36,6 +38,7 @@ public class UserTestImplement implements UserTestService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
     public UserTestResponse addTestForUser(String userId, Long testId, Double score) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));

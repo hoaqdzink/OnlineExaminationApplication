@@ -2,6 +2,12 @@ package vn.axonactive.onlineexaminationapplication.service.implement;
 
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PostAuthorize;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import vn.axonactive.onlineexaminationapplication.dto.request.UserRequest;
 import vn.axonactive.onlineexaminationapplication.dto.response.UserResponse;
@@ -11,6 +17,7 @@ import vn.axonactive.onlineexaminationapplication.service.UserService;
 import vn.axonactive.onlineexaminationapplication.utils.IDGeneratorUtils;
 import vn.axonactive.onlineexaminationapplication.utils.PasswordUtils;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,6 +27,7 @@ public class UserServiceImplement implements UserService {
     private UserRepository userRepository;
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER') or #id == principal.claims['Userid']")
     public UserResponse findById(String id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Người dùng không tồn tại với ID: " + id));
@@ -28,6 +36,7 @@ public class UserServiceImplement implements UserService {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public UserResponse createUser(UserRequest userRequest) {
         User user = convertToUser(userRequest);
 
@@ -46,10 +55,22 @@ public class UserServiceImplement implements UserService {
     }
 
     @Override
+    @PreAuthorize("isAuthenticated()")
     public UserResponse updateUser(String id, UserRequest userRequest) {
+        String currentUsername = SecurityContextHolder.getContext().getAuthentication().getName();
+        Collection<? extends GrantedAuthority> authorities = SecurityContextHolder.getContext().getAuthentication().getAuthorities();
+
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Người dùng không tồn tại với ID: " + id));
 
+        // Nếu người dùng không phải ADMIN, kiểm tra quyền chỉnh sửa tài khoản
+        boolean isAdmin = authorities.stream()
+                .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ADMIN"));
+        if (!isAdmin && !user.getUsername().equals(currentUsername)) {
+            throw new AccessDeniedException("Bạn chỉ có thể cập nhật thông tin của mình.");
+        }
+
+        // Thực hiện cập nhật thông tin
         user.setUsername(userRequest.getUsername());
         user.setPassword(userRequest.getPassword());
         user.setFullname(userRequest.getFullname());
@@ -64,6 +85,7 @@ public class UserServiceImplement implements UserService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteUser(String id) {
         if (!userRepository.existsById(id)) {
             throw new RuntimeException("Người dùng không tồn tại với ID: " + id);
@@ -72,6 +94,7 @@ public class UserServiceImplement implements UserService {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
     public List<UserResponse> getAllUsers() {
         List<User> users = userRepository.findAll();
 
@@ -82,6 +105,16 @@ public class UserServiceImplement implements UserService {
         return users.stream()
                 .map(this::convertToUserResponse)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    @PostAuthorize("returnObject.username == authentication.name")
+    public UserResponse getMyUser() {
+        String currentUsername = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByUsername(currentUsername)
+                .orElseThrow(() -> new UsernameNotFoundException("Không tìm thấy người dùng với tên đăng nhập: " + currentUsername));
+
+        return convertToUserResponse(user);
     }
 
     private User convertToUser(UserRequest userRequest) {
