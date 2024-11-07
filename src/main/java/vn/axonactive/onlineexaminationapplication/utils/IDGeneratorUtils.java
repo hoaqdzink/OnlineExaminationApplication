@@ -10,7 +10,7 @@ public class IDGeneratorUtils {
     }
 
     // Hàm phụ trợ để tạo số ngẫu nhiên với số chữ số cố định
-    private static String generateRandomNumber(int length) {
+    public static String generateRandomNumber(int length) {
         Random random = new Random();
         StringBuilder number = new StringBuilder();
 

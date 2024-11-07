@@ -3,7 +3,7 @@ spring:
     name: OnlineExaminationApplication
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
@@ -16,3 +16,8 @@ spring:
 springdoc:
   api-docs:
     path: /api-docs
+jwt:
+  signerKey: "cDCqMmTgGRRzgxHNq7uRGy2ngaf1oTDec8qnQEma3jXZ5wczJpfHmjtUpGSVwsuK"
+  refreshKey: "0hmMT6nkbkj7ByTfeMuLOjI6JNDzcpaOWK0tv6h0PUMvHVpN6EqVIms7gcikowQL"
+server:
+  port: 8810
