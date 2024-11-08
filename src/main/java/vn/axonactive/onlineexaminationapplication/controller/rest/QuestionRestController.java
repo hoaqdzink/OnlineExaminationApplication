@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
-@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping(Common.API_PATH + Common.API_VERSION + "/questions")
 public class QuestionRestController {

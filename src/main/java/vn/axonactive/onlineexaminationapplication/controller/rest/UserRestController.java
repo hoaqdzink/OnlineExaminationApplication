@@ -15,7 +15,6 @@ import vn.axonactive.onlineexaminationapplication.service.UserService;
 import java.util.List;
 
 @Slf4j
-@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping(Common.API_PATH + Common.API_VERSION)
 public class UserRestController {
