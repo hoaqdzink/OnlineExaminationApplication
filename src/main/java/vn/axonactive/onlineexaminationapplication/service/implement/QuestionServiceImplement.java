@@ -12,7 +12,9 @@ import jakarta.persistence.EntityNotFoundException;
 import vn.axonactive.onlineexaminationapplication.dto.request.QuestionRequest;
 import vn.axonactive.onlineexaminationapplication.dto.response.QuestionResponse;
 import vn.axonactive.onlineexaminationapplication.entity.Question;
+import vn.axonactive.onlineexaminationapplication.entity.QuestionTest;
 import vn.axonactive.onlineexaminationapplication.repository.QuestionRepository;
+import vn.axonactive.onlineexaminationapplication.repository.QuestionTestRepository;
 import vn.axonactive.onlineexaminationapplication.service.QuestionService;
 
 @Service
@@ -20,6 +22,9 @@ public class QuestionServiceImplement implements QuestionService {
 
     @Autowired
     private QuestionRepository questionRepository;
+
+    @Autowired
+    private QuestionTestRepository questionTestRepository;
 
     @Override
     @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
@@ -70,6 +75,10 @@ public class QuestionServiceImplement implements QuestionService {
         if (!questionRepository.existsById(id)) {
             throw new EntityNotFoundException("Test không tồn tại với ID: " + id);
         }
+
+        List<QuestionTest> questionTests = questionTestRepository.getQuestionTestByQuestionId(id);
+        questionTestRepository.deleteAll(questionTests);
+
         questionRepository.deleteById(id);
     }
 
