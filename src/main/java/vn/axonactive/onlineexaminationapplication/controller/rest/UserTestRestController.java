@@ -12,7 +12,6 @@ import vn.axonactive.onlineexaminationapplication.service.UserTestService;
 
 import org.springframework.web.bind.annotation.*;
 
-@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping(Common.API_PATH + Common.API_VERSION)
 public class UserTestRestController {

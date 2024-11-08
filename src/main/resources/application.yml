@@ -21,3 +21,6 @@ jwt:
   refreshKey: "0hmMT6nkbkj7ByTfeMuLOjI6JNDzcpaOWK0tv6h0PUMvHVpN6EqVIms7gcikowQL"
 server:
   port: 8810
+http:
+  host: https://b975-113-161-40-207.ngrok-free.app
+  front-end: http://localhost:8889

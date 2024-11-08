@@ -12,7 +12,6 @@ import vn.axonactive.onlineexaminationapplication.service.TestService;
 
 import java.util.List;
 
-@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping(Common.API_PATH + Common.API_VERSION + "/tests")
 public class TestRestController {
