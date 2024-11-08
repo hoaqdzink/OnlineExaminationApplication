@@ -13,7 +13,6 @@ import vn.axonactive.onlineexaminationapplication.dto.response.QuestionTestRespo
 import vn.axonactive.onlineexaminationapplication.service.QuestionTestService;
 
 
-@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping(Common.API_PATH + Common.API_VERSION )
 public class QuestionTestRestController {

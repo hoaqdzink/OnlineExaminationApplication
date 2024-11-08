@@ -15,7 +15,6 @@ import vn.axonactive.onlineexaminationapplication.dto.response.IntrospecResponse
 import vn.axonactive.onlineexaminationapplication.exception.AuthenticationNotFoundException;
 import vn.axonactive.onlineexaminationapplication.service.AuthenticationService;
 
-@CrossOrigin("*")
 @RestController
 @Slf4j
 @RequestMapping(Common.API_PATH + Common.API_VERSION)

@@ -7,6 +7,7 @@ import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.servers.Server;
 import org.springdoc.core.models.GroupedOpenApi;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -14,6 +15,9 @@ import java.util.List;
 
 @Configuration
 public class OpenAPIConfig {
+
+    @Value("${http.host}")
+    private String host;
 
     /**
      * Configures the OpenAPI bean to generate API documentation.
@@ -38,12 +42,12 @@ public class OpenAPIConfig {
                         .version("v1.0.0")                         // API version
                         .description("API Roles and User")         // Brief description of the API
                         .license(new License().name("API License") // License information with a link to the Swagger UI
-                                .url("http://localhost:8810/swagger-ui/index.html")))
+                                .url(host + "/swagger-ui/index.html")))
                 .addSecurityItem(securityRequirement) // Add the security requirement
                 .components(new io.swagger.v3.oas.models.Components()
                         .addSecuritySchemes("Authorization", securityScheme)) // Register the security scheme
                 .servers(List.of(new Server()
-                        .url("http://localhost:8810")              // Server URL
+                        .url(host)              // Server URL
                         .description("Server Dev")));              // Description for the development server
     }
 
