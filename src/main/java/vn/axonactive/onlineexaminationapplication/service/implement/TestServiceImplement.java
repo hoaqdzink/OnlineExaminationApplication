@@ -4,10 +4,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.core.Authentication;
+import vn.axonactive.onlineexaminationapplication.entity.QuestionTest;
 import vn.axonactive.onlineexaminationapplication.entity.User;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +18,10 @@ import vn.axonactive.onlineexaminationapplication.dto.request.TestRequest;
 import vn.axonactive.onlineexaminationapplication.dto.response.TestResponse;
 import vn.axonactive.onlineexaminationapplication.dto.response.UserResponse;
 import vn.axonactive.onlineexaminationapplication.entity.Test;
+import vn.axonactive.onlineexaminationapplication.entity.UserTest;
+import vn.axonactive.onlineexaminationapplication.repository.QuestionTestRepository;
 import vn.axonactive.onlineexaminationapplication.repository.TestRepository;
+import vn.axonactive.onlineexaminationapplication.repository.UserTestRepository;
 import vn.axonactive.onlineexaminationapplication.service.TestService;
 
 import java.time.format.DateTimeFormatter;
@@ -24,7 +29,14 @@ import java.time.format.DateTimeFormatter;
 @Service
 public class TestServiceImplement implements TestService {
 
-    private final TestRepository testRepository;
+    @Autowired
+    private TestRepository testRepository;
+
+    @Autowired
+    private UserTestRepository uTestRepository;
+
+    @Autowired
+    private QuestionTestRepository questionTestRepository;
 
     public TestServiceImplement(TestRepository testRepository) {
         this.testRepository = testRepository;
@@ -79,6 +91,13 @@ public class TestServiceImplement implements TestService {
         if (!testRepository.existsById(id)) {
             throw new EntityNotFoundException("Test không tồn tại với ID: " + id);
         }
+
+        List<QuestionTest> questionTests = questionTestRepository.getQuestionTestByTestId(id);
+        questionTestRepository.deleteAll(questionTests);
+
+        List<UserTest> userTests = uTestRepository.findByTestId(id);
+        uTestRepository.deleteAll(userTests);
+
         testRepository.deleteById(id);
     }
 
