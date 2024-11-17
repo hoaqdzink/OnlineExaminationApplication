@@ -48,7 +48,7 @@ public class AuthenticationRestController {
             return APIResponse.success(HttpStatus.CREATED.value(), message, introspecResponse);
         } catch (AuthenticationNotFoundException ex) {
             log.error("Kiểm tra hợp lệ token thất bại, lý do={}", ex.getMessage());
-            IntrospecResponse introspecResponse = IntrospecResponse.builder()
+            IntrospecResponse.builder()
                     .valid(false)
                     .build();
             return APIResponse.fail(HttpStatus.BAD_REQUEST.value(), "Kiểm tra hợp lệ token thất bại: " + ex.getMessage());
