@@ -9,16 +9,16 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
     show-sql: true
   datasource:
-    url: jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/Online_Examination
-    username: 3pPp29WZ1477fWf.root
-    password: RFQAE1DA8jp1KvPB
+    url: 
+    username: 
+    password: 
     driver-class-name: com.mysql.cj.jdbc.Driver
 springdoc:
   api-docs:
     path: /api-docs
 jwt:
-  signerKey: "cDCqMmTgGRRzgxHNq7uRGy2ngaf1oTDec8qnQEma3jXZ5wczJpfHmjtUpGSVwsuK"
-  refreshKey: "0hmMT6nkbkj7ByTfeMuLOjI6JNDzcpaOWK0tv6h0PUMvHVpN6EqVIms7gcikowQL"
+  signerKey: 
+  refreshKey: 
 server:
   port: 8810
 http:
